@@ -1,0 +1,102 @@
+-- https://lua.expert
+
+local RuntimeLib = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib"))
+local BedwarsImageId = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "image", "image-id").BedwarsImageId
+local MissionIntervalType = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "mission", "mission").MissionIntervalType
+local MissionGenerator = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "mission", "mission-generator-type").MissionGenerator
+local t1 = {
+    NEW_PLAYER_MISSIONS_ELIGIBILITY_SECONDS = 604800,
+    DAILY_MISSION_BEDCOINS = 1000,
+    WEEKLY_MISSION_BEDCOINS = 3000
+}
+local t2 = {
+    {
+        name = "Play any game mode (New Player Mission)",
+        maximumAccountAge = 604800,
+        stages = {
+            {
+                type = "GamePlay",
+                progress = 1
+            }
+        }
+    },
+    {
+        name = "Play %s seconds of gameplay (New Player Mission)",
+        maximumAccountAge = 604800,
+        stages = {
+            {
+                type = "GamePlayTime",
+                progress = 600
+            }
+        }
+    }
+}
+local t3 = {
+    {
+        name = "Play %s games (New Player Mission)",
+        maximumAccountAge = 604800,
+        stages = {
+            {
+                type = "GamePlay",
+                progress = 5
+            }
+        }
+    }
+}
+local toMission
+
+function t1.getDailyNewPlayerMissions(p1) -- line: 39
+    -- upvalues: MissionIntervalType (copy), MissionGenerator (copy), t2 (copy), toMission (ref)
+    local v1 = table.create(#t2)
+
+    for v2, v3 in t2 do
+        local v4 = v2 - 1
+
+        v1[v2] = toMission(v3, MissionIntervalType.DAILY, p1, v4, MissionGenerator.BEDCOIN, 1000)
+    end
+
+    return v1
+end
+
+function t1.getWeeklyNewPlayerMissions(p2) -- line: 52
+    -- upvalues: MissionIntervalType (copy), MissionGenerator (copy), t3 (copy), toMission (ref)
+    local v5 = table.create(#t3)
+
+    for v6, v7 in t3 do
+        local v8 = v6 - 1
+
+        v5[v6] = toMission(v7, MissionIntervalType.WEEKLY, p2, v8, MissionGenerator.BEDCOIN, 3000)
+    end
+
+    return v5
+end
+
+function toMission(p3, p4, p5, p6, p7, p8) -- line: 65
+    -- upvalues: BedwarsImageId (copy)
+    local t4 = {
+        id = "NEW_PLAYER_" .. p4 .. "_" .. tostring(p5) .. "_MISSION_" .. tostring(p6)
+    }
+
+    for v9, v10 in p3 do
+        t4[v9] = v10
+    end
+
+    t4.generator = p7
+    t4.reward = {
+        name = "Bed Coins",
+        icon = BedwarsImageId.BED_COIN_ICON,
+        rewards = {
+            {
+                bedCoins = p8
+            }
+        }
+    }
+    t4.rewardAmount = p8
+    t4.intervalType = p4
+
+    return t4
+end
+
+return {
+    NewPlayerMissions = t1
+}

@@ -1,0 +1,96 @@
+-- https://lua.expert
+
+local RuntimeLib = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib"))
+local BattlePass = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "battle-pass", "battle-pass-type").BattlePass
+local PlaceUtil = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "util", "place-util").PlaceUtil
+local t1 = {
+    [BattlePass.season1] = 21693382,
+    [BattlePass.season2] = 24095899,
+    [BattlePass.season3] = 26144939,
+    [BattlePass.season4] = 35261547,
+    [BattlePass.season5] = 50948602,
+    [BattlePass.season6] = 87558788,
+    [BattlePass.season7] = 137859107,
+    [BattlePass.season8] = 194467229,
+    [BattlePass.season9] = 655966705,
+    [BattlePass.season10] = 773957870,
+    [BattlePass.season11] = 894182315,
+    [BattlePass.season12] = 1004797371,
+    [BattlePass.season13] = 1164146553,
+    [BattlePass.XMAS_2025] = 1615769330,
+    [BattlePass.LNY_2026] = 1711522174,
+    [BattlePass.EASTER_2026] = 1760484158,
+    [BattlePass.HALLOWEEN_2026] = 2055377109,
+    VIP = 18301866,
+    HOLIDAY_BUNDLE_2021 = 26343736,
+    HOLIDAY_BUNDLE_2022 = 113770382,
+    HOLIDAY_BUNDLE_2023 = 675791713,
+    NEW_YEARS_BUNDLE_2024 = 678316034,
+    LUNAR_BUNDLE_2022 = 27969090,
+    MINER_BUNDLE = 29973548,
+    CLAN_CREATE_PASS = 32610830,
+    MINER = 33821514,
+    EMBER_LUMEN_KIT_BUNDLE = 44594629,
+    EMBER_LUMEN_KIT_BUNDLE_PERM = 47400080,
+    EVELYNN_BUNDLE = 67052293,
+    EVELYNN = 72590411,
+    HANNAH_BUNDLE = 78679462,
+    MILO = 255781462,
+    LUNAR_BUNDLE_2024 = 701489596,
+    LIAN = 719110861,
+    MARINA_BUNDLE = 839951205,
+    TRITON = 845519348,
+    MARINA_KIT = 850765902,
+    NAZAR_KIT = 893913917,
+    WREN_KIT = 893911891,
+    SILAS_KIT = 893892894,
+    SUMMONER_KIT = 893937811,
+    SORCERER_KIT = 893960773,
+    ARACHNE_KIT = 952119163,
+    BEKZAT_KIT = 1004227635,
+    AGNI_KIT = 1003015617,
+    NYOKA_KIT = 1002745620,
+    STYX_KIT = 1004335582,
+    HEPHAESTUS_KIT = 1003867591,
+    GROVE_KIT = 1003729549,
+    SPIRIT_CRITTER_KIT = 1004557543,
+    VOID_KNIGHT_KIT = 1003723662,
+    HOLIDAY_BUNDLE_2024 = 1009510880,
+    SKOLL_KIT = 1027096064,
+    TRIXIE_BUNDLE = 1083085937,
+    TRIXIE_KIT = 1105395958,
+    SOUL_BROKER_KIT = 3438683195,
+    NEW_PLAYER = 1105395958
+}
+
+if not PlaceUtil.isProduction() then
+    t1.VIP = 18302069
+    t1.HOLIDAY_BUNDLE_2021 = 26344762
+    t1.HOLIDAY_BUNDLE_2022 = 113770382
+    t1.HOLIDAY_BUNDLE_2023 = 675791713
+    t1.NEW_YEARS_BUNDLE_2024 = 678316034
+    t1.LUNAR_BUNDLE_2022 = 27947980
+    t1.MINER_BUNDLE = 29977061
+    t1.CLAN_CREATE_PASS = 32610141
+    t1.MINER = 33821514
+    t1.EMBER_LUMEN_KIT_BUNDLE = 35362319
+    t1.EMBER_LUMEN_KIT_BUNDLE_PERM = 47400080
+    t1.EVELYNN_BUNDLE = 67082876
+    t1.EVELYNN = 72590411
+    t1.HANNAH_BUNDLE = 78679462
+    t1.MILO = 255781462
+    t1.LUNAR_BUNDLE_2024 = 701489596
+    t1.LIAN = 719110861
+    t1.TRITON = 845519348
+    t1.MARINA_KIT = 850765902
+    t1.ARACHNE_KIT = 952119163
+    t1.HOLIDAY_BUNDLE_2024 = 1009510880
+    t1.SKOLL_KIT = 1027096064
+    t1.TRIXIE_BUNDLE = 1083085937
+    t1.TRIXIE_KIT = 1105395958
+    t1.NEW_PLAYER = 1105395958
+end
+
+return {
+    Gamepass = t1
+}

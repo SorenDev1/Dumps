@@ -1,0 +1,133 @@
+-- https://lua.expert
+
+local t1 = {}
+local self = setmetatable({}, {
+    __index = t1
+})
+
+self.TEAM_WORK_EGG = "team_work_egg"
+t1.team_work_egg = "TEAM_WORK_EGG"
+self.TELEPORT_EGG = "teleport_egg"
+t1.teleport_egg = "TELEPORT_EGG"
+self.COSTUME_EGG = "costume_egg"
+t1.costume_egg = "COSTUME_EGG"
+self.RANDOM_EGG = "random_egg"
+t1.random_egg = "RANDOM_EGG"
+self.SEAL_EGG = "seal_egg"
+t1.seal_egg = "SEAL_EGG"
+self.BROKEN_EGG = "broken_egg"
+t1.broken_egg = "BROKEN_EGG"
+self.GG_EGG = "gg_egg"
+t1.gg_egg = "GG_EGG"
+self.EMERALD_ARMOR_EGG = "emerald_armor_egg"
+t1.emerald_armor_egg = "EMERALD_ARMOR_EGG"
+self.FRIENDSHIP_EGG = "friendship_egg"
+t1.friendship_egg = "FRIENDSHIP_EGG"
+self.DANCE_PARTY_EGG = "dance_party_egg"
+t1.dance_party_egg = "DANCE_PARTY_EGG"
+self.DEVILED_EGG = "deviled_egg"
+t1.deviled_egg = "DEVILED_EGG"
+self.FIREBALL_EGG = "fireball_egg"
+t1.fireball_egg = "FIREBALL_EGG"
+self.LUCKYBLOCK_EGG = "luckyblock_egg"
+t1.luckyblock_egg = "LUCKYBLOCK_EGG"
+self.TRICKSHOT_EGG = "trickshot_egg"
+t1.trickshot_egg = "TRICKSHOT_EGG"
+self.UI_EGG = "UI_EGG"
+t1.UI_EGG = "UI_EGG"
+self.BIRTHDAY_EGG = "birthday_egg"
+t1.birthday_egg = "BIRTHDAY_EGG"
+self.RADIO_EGG = "radio_egg"
+t1.radio_egg = "RADIO_EGG"
+self.CHEATCODE_EGG = "cheatcode_egg"
+t1.cheatcode_egg = "CHEATCODE_EGG"
+
+local t4 = {}
+local self2 = setmetatable({}, {
+    __index = t4
+})
+
+self2.EMERALD_EGG = "emerald_egg"
+t4.emerald_egg = "EMERALD_EGG"
+self2.DIAMOND_EGG = "diamond_egg"
+t4.diamond_egg = "DIAMOND_EGG"
+self2.ENCHANT_EGG = "enchant_egg"
+t4.enchant_egg = "ENCHANT_EGG"
+self2.SWORD_EGG = "sword_egg"
+t4.sword_egg = "SWORD_EGG"
+self2.CREATIVE_EGG = "creative_egg"
+t4.creative_egg = "CREATIVE_EGG"
+self2.GOLDEN_EGG = "golden_egg"
+t4.golden_egg = "GOLDEN_EGG"
+self2.TITAN_EGG = "titan_egg"
+t4.titan_egg = "TITAN_EGG"
+self2.VOID_EGG = "void_egg"
+t4.void_egg = "VOID_EGG"
+self2.BED_EGG = "bed_egg"
+t4.bed_egg = "BED_EGG"
+self2.LARGE_EGG = "large_egg"
+t4.large_egg = "LARGE_EGG"
+self2.LOBBY_EGG = "lobby_egg"
+t4.lobby_egg = "LOBBY_EGG"
+self2.LOBBY_2_EGG = "lobby_2_egg"
+t4.lobby_2_egg = "LOBBY_2_EGG"
+self2.SNIPER_EGG = "sniper_egg"
+t4.sniper_egg = "SNIPER_EGG"
+self2.FLYING_TNT_EGG = "flying_tnt_egg"
+t4.flying_tnt_egg = "FLYING_TNT_EGG"
+self2.SURVIVOR_EGG = "survivor_egg"
+t4.survivor_egg = "SURVIVOR_EGG"
+self2.PARTY_EGG = "party_egg"
+t4.party_egg = "PARTY_EGG"
+self2.RIDDLE_EGG = "riddle_egg"
+t4.riddle_egg = "RIDDLE_EGG"
+self2.CROSSWORD_EGG = "crossword_egg"
+t4.crossword_egg = "CROSSWORD_EGG"
+
+local t7 = {}
+local self3 = setmetatable({}, {
+    __index = t7
+})
+
+self3.DIAMOND_EGG = "diamond_egg"
+t7.diamond_egg = "DIAMOND_EGG"
+self3.EMERALD_EGG = "emerald_egg"
+t7.emerald_egg = "EMERALD_EGG"
+self3.ENCHANT_EGG = "enchant_egg"
+t7.enchant_egg = "ENCHANT_EGG"
+self3.SWORD_EGG = "sword_egg"
+t7.sword_egg = "SWORD_EGG"
+self3.BED_EGG = "bed_egg"
+t7.bed_egg = "BED_EGG"
+self3.VOID_EGG = "void_egg"
+t7.void_egg = "VOID_EGG"
+self3.TITAN_EGG = "titan_egg"
+t7.titan_egg = "TITAN_EGG"
+self3.LARGE_EGG = "large_egg"
+t7.large_egg = "LARGE_EGG"
+self3.TESLA_EGG = "tesla_egg"
+t7.tesla_egg = "TESLA_EGG"
+self3.LUCKYBLOCK_EGG = "luckyblock_egg"
+t7.luckyblock_egg = "LUCKYBLOCK_EGG"
+self3.LOBBY_EGG = "lobby_egg"
+t7.lobby_egg = "LOBBY_EGG"
+self3.SKY_EGG = "sky_egg"
+t7.sky_egg = "SKY_EGG"
+self3.HONK_EGG = "honk_egg"
+t7.honk_egg = "HONK_EGG"
+self3.GG_EGG = "gg_egg"
+t7.gg_egg = "GG_EGG"
+self3.SNOWBALL_EGG = "snowball_egg"
+t7.snowball_egg = "SNOWBALL_EGG"
+self3.BETRAYAL_EGG = "betrayal_egg"
+t7.betrayal_egg = "BETRAYAL_EGG"
+self3.HALLOWEEN_EGG = "halloween_egg"
+t7.halloween_egg = "HALLOWEEN_EGG"
+self3.EASY_GAMES_EGG = "easy_games_egg"
+t7.easy_games_egg = "EASY_GAMES_EGG"
+
+return {
+    EggHunt2025Egg = self,
+    EggHunt2024Egg = self2,
+    EggHunt2023Egg = self3
+}

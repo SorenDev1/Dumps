@@ -1,0 +1,214 @@
+-- https://lua.expert
+
+local RuntimeLib = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib"))
+local BlockEngine = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@easy-games", "block-engine", "out").BlockEngine
+local AudioManager = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@easy-games", "game-core", "out").AudioManager
+local KnitClient = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@easy-games", "knit", "src").KnitClient
+local Linear = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "easing-functions").Linear
+local Maid = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "maid", "Maid")
+local services = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "services")
+local Players, ReplicatedStorage, Workspace = services.Players, services.ReplicatedStorage, services.Workspace
+local default = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "tween").default
+local KnitController = RuntimeLib.import(script, script.Parent.Parent.Parent.Parent.Parent.Parent, "lib", "knit", "knit-controller").KnitController
+local BreakBlockEventZap = RuntimeLib.import(script, script.Parent.Parent.Parent.Parent.Parent.Parent, "lib", "network").BreakBlockEventZap
+local BLOCK_SIZE = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "block", "block-constants").BLOCK_SIZE
+local ItemType = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "item", "item-type").ItemType
+local default2 = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "remotes").default
+local GameSound = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "sound", "game-sound").GameSound
+local EffectUtil = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "util", "effect", "effect-util").EffectUtil
+local self = setmetatable({}, {
+    __tostring = function() -- __tostring | line: 24
+        return "HugeLuckyBlockController"
+    end,
+    __index = KnitController
+})
+
+self.__index = self
+
+function self.new(...) -- line: 30
+    -- upvalues: self (copy)
+    local self2 = setmetatable({}, self)
+
+    return self2:constructor(...) or self2
+end
+
+function self.constructor(p1) -- line: 34
+    -- upvalues: KnitController (copy)
+    KnitController.constructor(p1)
+    p1.Name = "HugeLuckyBlockController"
+end
+
+function self.KnitStart(p2) -- line: 38
+    -- upvalues: BlockEngine (copy), AudioManager (copy), KnitClient (copy), Linear (copy), Maid (copy), Players (copy), ReplicatedStorage (copy), Workspace (copy), default (copy), KnitController (copy), BreakBlockEventZap (copy), BLOCK_SIZE (copy), ItemType (copy), default2 (copy), GameSound (copy), EffectUtil (copy)
+    KnitController.KnitStart(p2)
+    BreakBlockEventZap.On(function(p3, p4, _, _, _) -- line: 40
+        -- upvalues: BlockEngine (copy), AudioManager (copy), ReplicatedStorage (copy), Workspace (copy), ItemType (copy), GameSound (copy), EffectUtil (copy)
+        if p4 ~= ItemType.HUGE_LUCKY_BLOCK then
+            return nil
+        end
+
+        local clone = ReplicatedStorage.Assets.Effects.HugeLuckyBlock:FindFirstChild("Destroy"):Clone()
+        local v3 = BlockEngine:getWorldPosition(p3)
+
+        clone.Position = v3
+        clone.Parent = Workspace
+        EffectUtil:playEffects({
+            clone
+        }, nil, {
+            destroyAfterSec = 4
+        })
+        AudioManager:playAudio(GameSound.FIREWORK_CRACKLE_2, {
+            position = v3
+        })
+        AudioManager:playAudio(GameSound.FIREWORK_EXPLODE_2, {
+            position = v3
+        })
+
+        local n1 = 0
+        local v4 = false
+
+        while true do
+            if v4 then
+                n1 += 1
+            else
+                v4 = true
+            end
+
+            if n1 < 7 then
+                AudioManager:playAudio(GameSound.BALLOON_POP, {
+                    playbackSpeedMultiplier = n1 / 7 / 4 + 1.2,
+                    position = v3
+                })
+                task.wait(0.2)
+                continue
+            end
+
+            break
+        end
+    end)
+    default2.Client:WaitFor("HugeLuckyBlockEvent"):andThen(function(p8) -- line: 104
+        -- upvalues: AudioManager (copy), KnitClient (copy), Linear (copy), Maid (copy), Players (copy), ReplicatedStorage (copy), Workspace (copy), default (copy), BLOCK_SIZE (copy), ItemType (copy), GameSound (copy), EffectUtil (copy)
+        p8:Connect(function(p9) -- line: 105
+            -- upvalues: AudioManager (copy), KnitClient (copy), Linear (copy), Maid (copy), Players (copy), ReplicatedStorage (copy), Workspace (copy), default (copy), BLOCK_SIZE (copy), ItemType (copy), GameSound (copy), EffectUtil (copy)
+            local v5 = Maid.new()
+            local clone = ReplicatedStorage.Assets.Effects.HugeLuckyBlock.Ground:Clone()
+            local v7 = p9.position + Vector3.new(BLOCK_SIZE, -BLOCK_SIZE / 2, BLOCK_SIZE)
+
+            clone.Position = v7
+            clone.Parent = Workspace
+            v5:GiveTask(clone)
+
+            local v8 = ReplicatedStorage.Assets.Blocks:FindFirstChild(ItemType.HUGE_LUCKY_BLOCK)
+
+            if v8 ~= nil then
+                v8 = v8:Clone()
+            end
+
+            local LuckyBlock = v8:FindFirstChild("LuckyBlock")
+
+            if LuckyBlock ~= nil then
+                local Trail = LuckyBlock:FindFirstChild("Trail")
+
+                if Trail ~= nil then
+                    local Descendants = Trail:GetDescendants()
+
+                    local function v9(p10) -- line: 125
+                        if p10:IsA("ParticleEmitter") then
+                            p10.Enabled = true
+                        end
+                    end
+
+                    for v10, v11 in Descendants do
+                        local _ = v10 - 1
+
+                        if v11:IsA("ParticleEmitter") then
+                            v11.Enabled = true
+                        end
+                    end
+                end
+            end
+
+            v5:GiveTask(v8)
+
+            local v12 = math.random() * 3.141592653589793 * 2
+            local v16 = CFrame.new(p9.position) + Vector3.new(math.cos(v12) * 15, 450, math.sin(v12) * 15)
+
+            v8:PivotTo(v16)
+            v8.Parent = Workspace
+
+            local v17 = p9.arriveTime - Workspace:GetServerTimeNow()
+            local v18
+
+            v18 = default(v17, Linear, function(p11) -- line: 144
+                -- upvalues: p9 (copy), v8 (ref), v16 (copy), v18 (ref)
+                local PrimaryPart = v8.PrimaryPart
+
+                if PrimaryPart ~= nil then
+                    PrimaryPart = PrimaryPart.Parent
+                end
+
+                if not PrimaryPart then
+                    v18:Cancel()
+
+                    return nil
+                end
+
+                v8:PivotTo(v16:Lerp(CFrame.new(p9.position), (math.pow(p11, 2) + math.pow(p11, 8)) / 2))
+            end)
+            task.delay(v17, function() -- line: 155
+                -- upvalues: v5 (copy), v7 (copy), AudioManager (copy), KnitClient (copy), Players (copy), ReplicatedStorage (copy), Workspace (copy), GameSound (copy), EffectUtil (copy)
+                v5:DoCleaning()
+
+                local Character = Players.LocalPlayer.Character
+                local PrimaryPart
+
+                if Character ~= nil then
+                    PrimaryPart = Character.PrimaryPart
+
+                    if PrimaryPart ~= nil then
+                        PrimaryPart = PrimaryPart.CFrame
+                    end
+                else
+                    PrimaryPart = Character
+                end
+
+                if not (Character and PrimaryPart) then
+                    return nil
+                end
+
+                local Magnitude = (PrimaryPart.Position - v7).Magnitude
+
+                if Magnitude == nil then
+                    Magnitude = 250
+                end
+
+                if Magnitude < 200 then
+                    KnitClient.Controllers.ScreenShakeController:shake(Vector3.new(0, 0, 0), Vector3.new(0, -1, 0), {
+                        magnitude = 0.4 * Magnitude / 200
+                    })
+                end
+
+                AudioManager:playAudio(GameSound.LUCKY_BLOCK_SLAM, {
+                    rollOffMinDistance = 20,
+                    rollOffMaxDistance = 200,
+                    volumeMultiplier = 0.2,
+                    position = v7
+                })
+
+                local clone = ReplicatedStorage.Assets.Effects.HugeLuckyBlock.Impact:Clone()
+
+                clone.Position = v7
+                clone.Parent = Workspace
+                EffectUtil:playEffects({
+                    clone
+                }, nil, {
+                    destroyAfterSec = 3
+                })
+            end)
+        end)
+    end)
+end
+
+KnitClient.CreateController(self.new())
+
+return nil

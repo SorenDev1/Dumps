@@ -1,0 +1,425 @@
+-- https://lua.expert
+
+local RuntimeLib = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib"))
+local Reflect = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@flamework", "core", "out").Reflect
+local t = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "t", "lib", "ts").t
+local GameQueryUtil = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@easy-games", "game-core", "out").GameQueryUtil
+local KnitClient = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@easy-games", "knit", "src").KnitClient
+local out = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@flamework", "components", "out")
+local BaseComponent, Component = out.BaseComponent, out.Component
+local default = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "log", "out").default
+local Maid = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "maid", "Maid")
+local make = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "make")
+local scalePart = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "scale-model", "out").scalePart
+local services = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "rbxts_include", "node_modules", "@rbxts", "services")
+local CollectionService, Workspace = services.CollectionService, services.Workspace
+local ClientSyncEvents = RuntimeLib.import(script, script.Parent.Parent.Parent.Parent, "client-sync-events").ClientSyncEvents
+local InstanceCache = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "common", "instance-cache").InstanceCache
+local ItemDropCacheSanitizer = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "common", "sanitizers", "item-drop-cache-sanitizer").ItemDropCacheSanitizer
+local getItemMeta = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "item", "item-meta").getItemMeta
+local ItemUtil = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "item", "item-util").ItemUtil
+local MatchState = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "match", "match-state").MatchState
+local default2 = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "remotes").default
+local WeldUtil = RuntimeLib.import(script, game:GetService("ReplicatedStorage"), "TS", "util", "weld-util").WeldUtil
+local self = setmetatable({}, {
+    __tostring = function() -- __tostring | line: 33
+        return "TeamOreGeneratorVisualizerComponent"
+    end,
+    __index = BaseComponent
+})
+
+self.__index = self
+
+function self.new(...) -- line: 39
+    -- upvalues: self (copy)
+    local self2 = setmetatable({}, self)
+
+    return self2:constructor(...) or self2
+end
+
+function self.constructor(p1) -- line: 43
+    -- upvalues: BaseComponent (copy), Maid (copy), make (copy), Workspace (copy), InstanceCache (copy), ItemDropCacheSanitizer (copy)
+    BaseComponent.constructor(p1)
+    p1.droppingItems = {}
+    p1.lastDropsClearTime = 0
+    p1.nextClearTime = 0
+
+    local v3 = make("Folder", {
+        Name = "team-gen-drop-cache-" .. p1.attributes.teamId,
+        Parent = Workspace
+    })
+
+    p1.dropItemCache = InstanceCache.new(v3, ItemDropCacheSanitizer.new(), 100, 30)
+    p1.clearMaid = Maid.new()
+    p1.lastDrops = {}
+    p1.dropIntervals = {}
+end
+
+function self.getTag(_) -- line: 57
+    return "TeamOreGeneratorVisualizer"
+end
+
+function self.onStart(p3) -- line: 60
+    -- upvalues: RuntimeLib (copy), KnitClient (copy), default (copy), CollectionService (copy), ClientSyncEvents (copy), MatchState (copy), default2 (copy)
+    CollectionService:GetInstanceRemovedSignal("team-ore-gen-drop:" .. p3.attributes.teamId):Connect(function(_) -- line: 62
+        -- upvalues: p3 (copy)
+        if not (p3.lastDropsClearTime <= time() + 0.7) then
+            return
+        end
+
+        p3.clearMaid:DoCleaning()
+
+        local droppingItems = p3.droppingItems
+
+        local function v4(p5) -- line: 66
+            return p5.dropTime >= 0.4
+        end
+
+        local t4 = {}
+        local n1 = 0
+
+        for v5, v6 in droppingItems do
+            local _ = v5 - 1
+
+            if v6.dropTime >= 0.4 == true then
+                n1 += 1
+                t4[n1] = v6
+            end
+        end
+
+        for v7, v8 in t4 do
+            local _ = v7 - 1
+
+            p3.dropItemCache:cacheOrDestroyInstance(v8.drop, v8.drop.Name)
+        end
+
+        local droppingItems2 = p3.droppingItems
+        local t5 = {}
+        local n2 = 0
+
+        for v9, v10 in droppingItems2 do
+            local _ = v9 - 1
+
+            if table.find(t4, v10) == nil == true then
+                n2 += 1
+                t5[n2] = v10
+            end
+        end
+
+        p3.droppingItems = t5
+        p3.lastDropsClearTime = time()
+    end)
+    CollectionService:GetInstanceAddedSignal("team-ore-gen-drop:" .. p3.attributes.teamId):Connect(function(p6) -- line: 105
+        -- upvalues: p3 (copy)
+        local Name = p6.Name
+        local v11 = p3.lastDrops[Name]
+
+        if v11 ~= nil then
+            v11.confirmationTime = time()
+        else
+            p3.lastDrops[Name] = {
+                time = 0,
+                confirmationTime = time()
+            }
+        end
+
+        p3.clearMaid:GiveTask(p6:GetAttributeChangedSignal("Amount"):Connect(function() -- line: 118
+            -- upvalues: p6 (copy), Name (copy), p3 (copy)
+            local Amount = p6:GetAttribute("Amount")
+
+            if Amount == nil then
+                Amount = 0
+            end
+
+            if Amount > 1 then
+                local v12 = p3.lastDrops[Name]
+
+                if v12 then
+                    v12.confirmationTime = time()
+                end
+            end
+        end))
+    end)
+    default2.Client:Get("TeamGenDropSpeedsUpdate"):Connect(function(p7) -- line: 132
+        -- upvalues: p3 (copy)
+        if p7.id ~= p3.attributes.id then
+            return
+        end
+
+        for v13, v14 in p7.dropSpeeds do
+            p3.dropIntervals[v13] = v14
+        end
+    end)
+    default2.Client:Get("GetTeamGenDropSpeeds"):CallServerAsync(p3.attributes.id, p3.attributes.teamId):andThen(function(p8) -- line: 147
+        -- upvalues: p3 (copy)
+        for v15, v16 in p8 do
+            p3.dropIntervals[v15] = v16
+        end
+    end)
+
+    local function v17() -- line: 160
+        -- upvalues: p3 (copy), RuntimeLib (copy), default (copy), default2 (copy)
+        RuntimeLib.Promise.retryWithDelay(function() -- line: 161
+            -- upvalues: p3 (copy), RuntimeLib (copy), default2 (copy)
+            return RuntimeLib.Promise.new(function(p9, p10) -- line: 162
+                -- upvalues: p3 (copy), default2 (copy)
+                if next(p3.dropIntervals) ~= nil then
+                    return p9()
+                end
+
+                local v18, v19 = default2.Client:Get("GetTeamGenDropSpeeds"):CallServerAsync(p3.attributes.id, p3.attributes.teamId):timeout(5):await()
+
+                if not v18 then
+                    return p10("Failed to get team gen drop intervals")
+                end
+
+                if next(v19) == nil then
+                    return p10("Received empty result when getting team gen drop intervals")
+                end
+
+                for v20, v21 in v19 do
+                    p3.dropIntervals[v20] = v21
+                end
+
+                return p9()
+            end)
+        end, 6, 10):catch(function(p11) -- line: 185
+            -- upvalues: p3 (copy), default (copy)
+            return default.Warn("Failed to set team gen " .. p3.attributes.id .. " with drop intervals with reason: " .. tostring(p11))
+        end)
+    end
+
+    if KnitClient.Controllers.MatchController:getMatchState() == MatchState.PRE then
+        ClientSyncEvents.MatchStateChange:connect(function(p12) -- line: 190
+            -- upvalues: v17 (copy), MatchState (copy)
+            if p12.matchState == MatchState.RUNNING then
+                v17()
+            end
+        end)
+    else
+        v17()
+    end
+end
+
+function self.onTick(p13) -- line: 199
+    local v22 = time()
+    local lastDrops = p13.lastDrops
+
+    local function v23(p14, p15) -- line: 203
+        -- upvalues: p13 (copy), v22 (copy)
+        local v24 = p13.dropIntervals[p15]
+        local v25
+        local v26 = v24
+
+        if v24 == 0 then
+        elseif v24 == v24 and v24 then
+            v25 = v24 <= v22 - p14.time and v22 - p14.confirmationTime < 2
+            v26 = v25
+        end
+
+        if v26 ~= 0 and v26 == v26 and v26 then
+            local v27 = p13:dropItem(p15)
+
+            table.insert(p13.droppingItems, {
+                drop = v27,
+                dropTime = time()
+            })
+            p14.time = v22
+        end
+    end
+
+    for v28, v29 in lastDrops do
+        v23(v29, v28, lastDrops)
+    end
+
+    if p13.nextClearTime < v22 then
+        local t7 = {}
+        local droppingItems = p13.droppingItems
+        local t8 = {}
+        local n3 = 0
+
+        for v30, v31 in droppingItems do
+            local _ = v30 - 1
+            local v32 = (v31.drop.CFrame.Position - p13.attributes.position).Magnitude >= 4
+
+            if v32 and t7[v31.drop.Name] == nil then
+                v32 = false
+                t7[v31.drop.Name] = true
+            end
+
+            if v32 == true then
+                n3 += 1
+                t8[n3] = v31
+            end
+        end
+
+        local function v33(p16) -- line: 258
+            return p16.drop
+        end
+
+        local v34 = table.create(#t8)
+
+        for v35, v36 in t8 do
+            local _ = v35 - 1
+
+            v34[v35] = v36.drop
+        end
+
+        local droppingItems2 = p13.droppingItems
+        local t9 = {}
+        local n4 = 0
+
+        for v37, v38 in droppingItems2 do
+            local _ = v37 - 1
+            local drop = v38.drop
+
+            if table.find(v34, drop) == nil == true then
+                n4 += 1
+                t9[n4] = v38
+            end
+        end
+
+        p13.droppingItems = t9
+
+        for v39, v40 in v34 do
+            local _ = v39 - 1
+
+            p13.dropItemCache:cacheOrDestroyInstance(v40, v40.Name)
+        end
+
+        p13.nextClearTime = v22 + 2
+    end
+
+    local droppingItems = p13.droppingItems
+
+    local function v41(p17) -- line: 294
+        -- upvalues: p13 (copy)
+        local v43 = math.clamp(time() - p17.dropTime, 0, 1)
+
+        if v43 == 1 then
+            return nil
+        end
+
+        local v46 = p13.attributes.position.Y - 7 + math.clamp(8 - math.pow(21, v43), 0, 7)
+        local v47 = p17.drop.CFrame.Position.Y - v46
+        local CFrame = p17.drop.CFrame
+        local v48 = Vector3.new(0, v47, 0)
+
+        p17.drop.CFrame = CFrame - v48
+    end
+
+    for v49, v50 in droppingItems do
+        v41(v50, v49 - 1, droppingItems)
+    end
+end
+
+function self.dropItem(p18, p19) -- line: 316
+    -- upvalues: GameQueryUtil (copy), make (copy), scalePart (copy), Workspace (copy), getItemMeta (copy), ItemUtil (copy), WeldUtil (copy)
+    local v51 = p18.dropItemCache:getInstance(p19)
+
+    if v51 then
+        v51.Size = Vector3.new(1, 1, 1)
+        v51.Anchored = true
+        v51.CanCollide = false
+        v51.CanTouch = false
+        v51.CFrame = CFrame.new(p18.attributes.position)
+        v51.Transparency = 1;
+        (v51:FindFirstChild("Handle") or v51:FindFirstChild("HandleParent")).CFrame = v51.CFrame + Vector3.new(0, 1.5, 0)
+    else
+        local v52 = not not getItemMeta(p19).armor
+        local v53 = ItemUtil.createItemInstance(p19)
+        local clone = v53:FindFirstChild("Handle"):Clone()
+        local v54 = false
+
+        for v55, descendant in (clone:GetDescendants()) do
+            local _ = v55 - 1
+
+            if descendant:IsA("Bone") then
+                v54 = true
+            end
+
+            if descendant:IsA("BasePart") then
+                descendant.CanCollide = false
+                descendant.CanTouch = false
+                descendant.Massless = true
+                GameQueryUtil:setQueryIgnored(descendant, false)
+            end
+        end
+
+        clone.CanCollide = false
+        clone.CanTouch = false
+        clone.Massless = true
+        GameQueryUtil:setQueryIgnored(clone, false)
+
+        local Model = Instance.new("Model")
+
+        clone:Clone().Parent = Model
+
+        local ExtentsSize = Model:GetExtentsSize()
+
+        if (ExtentsSize.X > 2.5 or ExtentsSize.Y > 2.5 or ExtentsSize.Z > 3.5) and not v52 then
+            scalePart(clone, 0.5)
+
+            for _, descendant in clone:GetDescendants() do
+                if descendant:IsA("BasePart") then
+                    WeldUtil:weldPartsWithJoint(clone, descendant, "Weld")
+                end
+            end
+        end
+
+        Model:Destroy()
+        v51 = make("Part", {
+            Size = Vector3.new(1, 1, 1),
+            Anchored = true,
+            CanCollide = false,
+            CanTouch = false,
+            Transparency = 1,
+            Name = v53.Name,
+            CFrame = CFrame.new(p18.attributes.position)
+        })
+
+        local position = p18.attributes.position
+
+        clone.CFrame = CFrame.new(position + Vector3.new(0, 1.5, 0))
+
+        if v54 then
+            clone.Parent = make("Model", {
+                Name = "HandleParent",
+                Parent = v51
+            })
+        else
+            clone.Parent = v51
+        end
+
+        make("Weld", {
+            Part0 = clone,
+            Part1 = v51,
+            Parent = clone
+        })
+    end
+
+    assert(v51)
+    v51.CollisionGroup = "ItemDrops"
+    v51.Parent = Workspace
+
+    return v51
+end
+
+Reflect.defineMetadata(self, "identifier", "client/controllers/game/visualizer/team-ore-generator-visualizer-component@TeamOreGeneratorVisualizerComponent")
+Reflect.defineMetadata(self, "flamework:implements", { "$:flamework@OnStart", "$:flamework@OnTick" })
+Reflect.decorate(self, "$c:init@Component", Component, {
+    {
+        tag = "TeamOreGeneratorVisualizer",
+        refreshAttributes = true,
+        defaults = {},
+        attributes = {
+            id = t.string,
+            teamId = t.string,
+            position = t.Vector3
+        }
+    }
+})
+
+return {
+    TeamOreGeneratorVisualizerComponent = self
+}

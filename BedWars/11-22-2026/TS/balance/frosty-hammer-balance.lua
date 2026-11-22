@@ -1,0 +1,43 @@
+-- https://lua.expert
+
+local BLOCK_SIZE = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib")).import(script, game:GetService("ReplicatedStorage"), "TS", "block", "block-constants").BLOCK_SIZE
+
+return {
+    FrostyHammerBalance = {
+        STORM_DURATION = 3,
+        STORM_RADIUS = 6 * BLOCK_SIZE,
+        STORM_STACK_REQ = 4,
+        STORM_INIT_DAMAGE = 3,
+        STORM_MAX_DAMAGE = 8,
+        SHIELD_AMOUNT = 30,
+        SHIELD_BLAST_RADIUS = 8 * BLOCK_SIZE,
+        SHIELD_DURATION = 6,
+        SHIELD_COOLDOWN = 25,
+        SLAM_DISTANCE = 30,
+        SLAM_COOLDOWN = 25,
+        SLAM_DAMAGE = 32,
+        SLAM_DECAY = 10,
+        DROP_COOLDOWN = 0.8,
+        DROP_RATE = 80,
+        SHIELD_LV1 = 2,
+        SHIELD_LV2 = 3,
+        SHIELD_LV3 = 4,
+        SHIELD_DECAY_TIME = 2,
+        DAMAGE_LV1 = 30,
+        DAMAGE_LV2 = 40,
+        DAMAGE_LV3 = 52,
+        DEFAULT_ATTACK_SPEED = 0.35,
+        ATTACK_SPEED_LV1 = 0.32,
+        ATTACK_SPEED_LV2 = 0.28,
+        ATTACK_SPEED_LV3 = 0.25,
+        ATTACK_LEVEL1_COST = 3,
+        ATTACK_LEVEL2_COST = 6,
+        ATTACK_LEVEL3_COST = 14,
+        SHIELD_LEVEL1_COST = 3,
+        SHIELD_LEVEL2_COST = 6,
+        SHIELD_LEVEL3_COST = 14,
+        SPEED_LEVEL1_COST = 3,
+        SPEED_LEVEL2_COST = 6,
+        SPEED_LEVEL3_COST = 14
+    }
+}

@@ -1,0 +1,37 @@
+-- https://lua.expert
+
+local SeahorseLevel = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib")).import(script, game:GetService("ReplicatedStorage"), "TS", "games", "bedwars", "kit", "kits", "seahorse", "seahorse-level").SeahorseLevel
+
+return {
+    SeahorseMeta = {
+        [SeahorseLevel.LEVEL_0] = {},
+        [SeahorseLevel.LEVEL_1] = {
+            basicShot = {
+                projectileCount = 1,
+                cooldownSec = 1.2,
+                effectivenessMultiplier = 0.7
+            }
+        },
+        [SeahorseLevel.LEVEL_2] = {
+            basicShot = {
+                projectileCount = 2,
+                cooldownSec = 1.2
+            },
+            basicShotPowerup = {
+                shotsToPowerUp = 8
+            }
+        },
+        [SeahorseLevel.LEVEL_3] = {
+            basicShot = {
+                projectileCount = 3,
+                cooldownSec = 1.2
+            },
+            basicShotPowerup = {
+                shotsToPowerUp = 8
+            },
+            beam = {
+                cooldownSec = 8
+            }
+        }
+    }
+}
