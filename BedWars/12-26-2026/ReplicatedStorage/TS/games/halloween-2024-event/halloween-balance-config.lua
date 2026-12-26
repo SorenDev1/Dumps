@@ -1,0 +1,87 @@
+-- https://lua.expert
+
+local BLOCK_SIZE = require(game:GetService("ReplicatedStorage"):WaitForChild("rbxts_include"):WaitForChild("RuntimeLib")).import(script, game:GetService("ReplicatedStorage"), "TS", "block", "block-constants").BLOCK_SIZE
+
+local function v1(p1) -- line: 4
+    -- upvalues: BLOCK_SIZE (copy)
+    return p1 * BLOCK_SIZE
+end
+
+local t1 = {
+    5, 7, 9, 12
+}
+local v3 = table.create(#t1)
+
+for v4, v5 in t1 do
+    local _ = v4 - 1
+
+    v3[v4] = v5 * BLOCK_SIZE
+end
+
+local self = setmetatable({}, {
+    __tostring = function() -- __tostring | line: 17
+        return "HalloweenBalanceConfig"
+    end
+})
+
+self.__index = self
+
+function self.new(...) -- line: 22
+    -- upvalues: self (copy)
+    local self2 = setmetatable({}, self)
+
+    return self2:constructor(...) or self2
+end
+
+function self.constructor(_) -- line: 26
+end
+
+self.MAX_HEALTH_INCREASE_FLAT = 10
+self.DAMAGE_INCREASE_PERCENT = 5
+self.SPEED_INCREASE_PERCENT = 5
+self.CRIT_CHANCE_INCREASE_PERCENT = 10
+self.PROJECTILE_ON_HIT_DMG_TIER_1_HALLOWEEN = 15
+self.PROJECTILE_ON_HIT_DMG_TIER_2_HALLOWEEN = 25
+self.PROJECTILE_ON_HIT_DMG_TIER_3_HALLOWEEN = 35
+self.DEATH_ADDER_HUGE_SHOT_DAMAGE_PERCENT = 100
+self.DEATH_ADDER_MULTI_SHOT_COUNT = 3
+self.DEATH_ADDER_DAMAGE_PERCENT = 20
+self.DEATH_ADDER_COOLDOWN_REDUCTION_PERCENT = 10
+self.DEATH_ADDER_BASE_COOLDOWN = 10
+self.DEATH_ADDER_CRITICAL_STRIKE_CHANCE = 10
+self.DEATH_ADDER_FRAG_NUMBER = 3
+self.SILAS_TRIUMPH_MAX_STACKS = 50
+self.SILAS_TRIUMPH_DAMAGE_REDUCTION_PER_STACK = 0.01
+self.SILAS_AURA_EFFECTIVENESS_PERCENT = 10
+self.SILAS_AURA_RADIUS_PERCENT = 20
+self.SILAS_TRIUMPH_STACK_MULTIPLIER = 2
+self.SILAS_HEX_DEBUFF_DURATION = 10
+self.SILAS_HEX_DEBUFF_PERCENT_PER_STACK = 2
+self.SILAS_LIFESTEAL_DURATION = 30
+self.SILAS_DAMAGE_DURATION = 30
+self.SILAS_DAMAGE_PERCENT_PER_STACK = 10
+self.KAIDA_SPELL_MAX_RADIUS_BY_LEVEL = v3
+self.KAIDA_COOLDOWN_REDUCTION_SECONDS = 2
+self.KAIDA_EXPANSION_PERCENT = 10
+self.KAIDA_UNIQUE_FIRE_DURATION = 10
+self.KAIDA_UNIQUE_FIRE_DAMAGE = 10
+self.KAIDA_UNIQUE_FIRE_DAMAGE_FREQUENCY = 1
+self.KAIDA_UNIQUE_LIFESTEAL_HEAL_PER_HIT = 15
+self.KAIDA_UNIQUE_KNOCKBACK_HORIZONTAL_MULTIPLIER = 10
+self.KAIDA_UNIQUE_KNOCKBACK_DAMAGE_PERCENT = 20
+self.NAZAR_KNOCKBACK_STRIKE_DAMAGE_PERCENT = 100
+self.NAZAR_KNOCKBACK_STRIKE_LIFE_FORCE_COST = 20
+self.NAZAR_KNOCKBACK_BUFF_DURATION = 7
+self.NAZAR_KNOCKBACK_SPEED_STUD_PER_SEC = 180
+self.NAZAR_KNOCKBACK_STUD_DISTANCE = 30
+self.NAZAR_KNOCKBACK_STRIKE_UPGRADED_DAMAGE_PERCENT = 60
+self.NAZAR_EMPOWERED_DAMAGE_PERCENT = 20
+self.NAZAR_LIFEFORCE_ON_HIT_PERCENT = 10
+self.NAZAR_STACKING_EMPOWERED_DURATION = 7
+self.NAZAR_STACKING_EMPOWERED_DAMAGE_PERCENT = 5
+self.NAZAR_LIFE_FORCE_SHIELD_THRESHOLD = 10
+self.NAZAR_LIFE_FORCE_PER_DAMAGE = 1
+
+return {
+    HalloweenBalanceConfig = self
+}

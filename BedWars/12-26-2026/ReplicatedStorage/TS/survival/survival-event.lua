@@ -1,0 +1,7 @@
+-- https://lua.expert
+
+return {
+    PENGUIN_EVENT_END = 1799535600,
+    PENGUIN_STANDINGS_FINAL_AT = 1799535660,
+    KING_PENGUIN_REWARDS_ENABLED = false
+}
